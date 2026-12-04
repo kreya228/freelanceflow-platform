@@ -1,4 +1,5 @@
-import { Bell, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
+import NotificationBell from "./NotificationBell";
 
 export default function Header() {
   return (
@@ -12,10 +13,7 @@ export default function Header() {
         <div className="flex h-9 w-9 items-center justify-center rounded-lg text-[#77788b]" aria-hidden="true">
           <Search size={18} />
         </div>
-        <div className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#77788b]" aria-hidden="true">
-          <Bell size={18} />
-          <span className="absolute right-[8px] top-[7px] h-[6px] w-[6px] rounded-full border border-white bg-violet-500" />
-        </div>
+        <NotificationBell />
         <div className="h-8 w-px bg-[#ececf2]" />
         <div className="flex items-center gap-2.5 text-left">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e8defc] text-[12px] font-bold text-[#6046b8]">

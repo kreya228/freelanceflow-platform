@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
+  Bell,
   BriefcaseBusiness,
   CheckSquare,
   CircleDollarSign,
@@ -11,7 +12,10 @@ import {
   LayoutDashboard,
   UsersRound,
   Workflow,
+  LogOut,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const navigation = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -21,10 +25,30 @@ const navigation = [
   { label: "Deliverables", href: "/deliverables", icon: Files },
   { label: "Payments", href: "/payments", icon: CircleDollarSign },
   { label: "Reports", href: "/reports", icon: BarChart3 },
+  { label: "Notifications", href: "/notifications", icon: Bell },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [logoutError, setLogoutError] = useState("");
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function logout() {
+    setLogoutError("");
+    setLoggingOut(true);
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Unable to sign out.");
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      setLogoutError(error.message);
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   return (
     <aside className="sidebar">
@@ -67,6 +91,20 @@ export default function Sidebar() {
           Everything you need to keep your freelance work flowing.
         </p>
       </div>
+      {logoutError && (
+        <p className="mt-3 text-xs text-rose-700" role="alert">
+          {logoutError}
+        </p>
+      )}
+      <button
+        className="mt-3 flex h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-[12px] font-medium text-[#77788b] transition hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60"
+        disabled={loggingOut}
+        onClick={logout}
+        type="button"
+      >
+        <LogOut size={16} />
+        {loggingOut ? "Signing out..." : "Sign out"}
+      </button>
     </aside>
   );
 }

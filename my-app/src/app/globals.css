@@ -101,6 +101,24 @@ input {
   padding: 33px 38px 48px;
 }
 
+.app-shell:has(.auth-frame) {
+  display: block;
+}
+
+.app-shell:has(.auth-frame) .sidebar,
+.app-shell:has(.auth-frame) .topbar {
+  display: none;
+}
+
+.app-shell:has(.auth-frame) .main-column {
+  min-height: 100vh;
+}
+
+.app-shell:has(.auth-frame) .content-wrap {
+  max-width: none;
+  padding: 0;
+}
+
 .card {
   border: 1px solid #eeedf4;
   border-radius: 13px;
